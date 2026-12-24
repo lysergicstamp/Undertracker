@@ -1,0 +1,190 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // Локально используется SQLite для запуска без внешнего сервера.
+  // Для production на PostgreSQL замените provider на "postgresql" и задайте DATABASE_URL в .env.
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("ADMIN")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Genre {
+  id          String         @id @default(cuid())
+  name        String         @unique
+  slug        String         @unique
+  description String?
+  accentColor String?        @default("#8B1E2D")
+  sortOrder   Int            @default(0)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  artists     ArtistGenre[]
+  releases    ReleaseGenre[]
+}
+
+model Artist {
+  id                 String              @id @default(cuid())
+  name               String
+  slug               String              @unique
+  city               String?
+  shortDescription   String?
+  biography          String?
+  avatarUrl          String?
+  cardBackgroundUrl  String?
+  cardOverlayOpacity Int                 @default(68)
+  heroBackgroundUrl  String?
+  sortOrder          Int                 @default(0)
+  isPublished        Boolean             @default(true)
+  isDemo             Boolean             @default(false)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  genres             ArtistGenre[]
+  releases           ReleaseArtist[]
+  socialLinks        SocialLink[]
+  platformLinks      MusicPlatformLink[]
+
+  @@index([isPublished, sortOrder])
+  @@index([name])
+}
+
+model ArtistGenre {
+  artistId String
+  genreId  String
+  artist   Artist @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  genre    Genre  @relation(fields: [genreId], references: [id], onDelete: Cascade)
+
+  @@id([artistId, genreId])
+  @@index([genreId])
+}
+
+model Release {
+  id            String                @id @default(cuid())
+  title         String
+  slug          String                @unique
+  type          String                @default("ALBUM") // SINGLE | EP | ALBUM | MIXTAPE | COMPILATION | LIVE
+  coverUrl      String?
+  releaseDate   DateTime
+  description   String?
+  labelName     String?
+  extraMetadata String?               // JSON-строка для расширяемых пользовательских полей
+  sortOrder     Int                   @default(0)
+  isFeatured    Boolean               @default(false)
+  isPublished   Boolean               @default(true)
+  isDemo        Boolean               @default(false)
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+  artists       ReleaseArtist[]
+  genres        ReleaseGenre[]
+  tracks        Track[]
+  credits       ReleaseCredit[]
+  platformLinks MusicPlatformLink[]
+  externalLinks ReleaseExternalLink[]
+
+  @@index([isPublished, releaseDate])
+  @@index([title])
+}
+
+model ReleaseArtist {
+  releaseId        String
+  artistId         String
+  role             String  @default("PRIMARY") // PRIMARY | FEATURED
+  isFeaturedOnCard Boolean @default(false)
+  sortOrder        Int     @default(0)
+  release          Release @relation(fields: [releaseId], references: [id], onDelete: Cascade)
+  artist           Artist  @relation(fields: [artistId], references: [id], onDelete: Cascade)
+
+  @@id([releaseId, artistId])
+  @@index([artistId])
+}
+
+model ReleaseGenre {
+  releaseId String
+  genreId   String
+  release   Release @relation(fields: [releaseId], references: [id], onDelete: Cascade)
+  genre     Genre   @relation(fields: [genreId], references: [id], onDelete: Cascade)
+
+  @@id([releaseId, genreId])
+  @@index([genreId])
+}
+
+model Track {
+  id            String  @id @default(cuid())
+  releaseId     String
+  number        Int
+  title         String
+  duration      String? // например "03:24"
+  featuringText String?
+  isExplicit    Boolean @default(false)
+  release       Release @relation(fields: [releaseId], references: [id], onDelete: Cascade)
+
+  @@index([releaseId, number])
+}
+
+model ReleaseCredit {
+  id         String  @id @default(cuid())
+  releaseId  String
+  role       String  // PRODUCER | COMPOSER | LYRICIST | MIXING | MASTERING | COVER_ART | OTHER
+  customRole String?
+  personName String
+  sortOrder  Int     @default(0)
+  release    Release @relation(fields: [releaseId], references: [id], onDelete: Cascade)
+
+  @@index([releaseId])
+}
+
+model SocialLink {
+  id        String @id @default(cuid())
+  artistId  String
+  platform  String // TELEGRAM | VK | INSTAGRAM | YOUTUBE | TIKTOK | WEBSITE | OTHER
+  label     String?
+  url       String
+  sortOrder Int    @default(0)
+  artist    Artist @relation(fields: [artistId], references: [id], onDelete: Cascade)
+
+  @@index([artistId])
+}
+
+model MusicPlatformLink {
+  id        String   @id @default(cuid())
+  artistId  String?
+  releaseId String?
+  platform  String   // SPOTIFY | APPLE_MUSIC | YANDEX_MUSIC | VK_MUSIC | YOUTUBE_MUSIC | SOUNDCLOUD | BANDCAMP | OTHER
+  label     String?
+  url       String
+  sortOrder Int      @default(0)
+  artist    Artist?  @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  release   Release? @relation(fields: [releaseId], references: [id], onDelete: Cascade)
+
+  @@index([artistId])
+  @@index([releaseId])
+}
+
+model ReleaseExternalLink {
+  id        String  @id @default(cuid())
+  releaseId String
+  label     String
+  url       String
+  sortOrder Int     @default(0)
+  release   Release @relation(fields: [releaseId], references: [id], onDelete: Cascade)
+
+  @@index([releaseId])
+}
+
+model MediaAsset {
+  id        String   @id @default(cuid())
+  filename  String
+  mimeType  String
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560">
+  <defs>
+    <radialGradient id="bgGlow" cx="76%" cy="24%" r="72%">
+      <stop offset="0%" stop-color="#FF5D7A" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#8A1F38" stop-opacity="0.45"/>
+      <stop offset="80%" stop-color="#121216"/>
+      <stop offset="100%" stop-color="#08080a"/>
+    </radialGradient>
+    <linearGradient id="stripe" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="560" fill="url(#bgGlow)"/>
+  <circle cx="670" cy="145" r="240" fill="none" stroke="#FF5D7A" stroke-width="2" opacity="0.5"/>
+  <circle cx="670" cy="145" r="175" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.22"/>
+  <path d="M0 320 L900 120 L900 560 L0 560 Z" fill="url(#stripe)"/>
+  <rect x="36" y="425" width="16" height="55" rx="2" fill="#FF5D7A" opacity="0.72"/>
+  <rect x="68" y="375" width="16" height="105" rx="2" fill="#2f2f38" opacity="0.45"/>
+  <rect x="100" y="325" width="16" height="155" rx="2" fill="#FF5D7A" opacity="0.72"/>
+  <rect x="132" y="270" width="16" height="210" rx="2" fill="#2f2f38" opacity="0.45"/>
+  <rect x="164" y="225" width="16" height="255" rx="2" fill="#FF5D7A" opacity="0.72"/>
+  <rect x="196" y="285" width="16" height="195" rx="2" fill="#2f2f38" opacity="0.45"/>
+  <rect x="228" y="335" width="16" height="145" rx="2" fill="#FF5D7A" opacity="0.72"/>
+  <rect x="260" y="370" width="16" height="110" rx="2" fill="#2f2f38" opacity="0.45"/>
+  <rect x="292" y="315" width="16" height="165" rx="2" fill="#FF5D7A" opacity="0.72"/>
+  <rect x="324" y="260" width="16" height="220" rx="2" fill="#2f2f38" opacity="0.45"/>
+  <rect x="356" y="295" width="16" height="185" rx="2" fill="#FF5D7A" opacity="0.72"/>
+  <rect x="388" y="345" width="16" height="135" rx="2" fill="#2f2f38" opacity="0.45"/>
+  <rect x="420" y="380" width="16" height="100" rx="2" fill="#FF5D7A" opacity="0.72"/>
+  <rect x="452" y="325" width="16" height="155" rx="2" fill="#2f2f38" opacity="0.45"/>
+  <rect x="484" y="285" width="16" height="195" rx="2" fill="#FF5D7A" opacity="0.72"/>
+  <rect x="516" y="335" width="16" height="145" rx="2" fill="#2f2f38" opacity="0.45"/>
+  <rect x="548" y="375" width="16" height="105" rx="2" fill="#FF5D7A" opacity="0.72"/>
+  <rect x="580" y="405" width="16" height="75" rx="2" fill="#2f2f38" opacity="0.45"/>
+  <text x="44" y="88" fill="#ffffff" opacity="0.18" font-family="system-ui, sans-serif" font-size="68" font-weight="900" letter-spacing="10">MIRA NOLA</text>
+</svg>
